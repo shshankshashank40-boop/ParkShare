@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+dev-dist/
+
+# Environment variables (keep example template)
+.env
+.env.*
+!.env.example
+
+# Logs and caches
+*.log
+npm-debug.log*
+coverage/
+.vitest/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
