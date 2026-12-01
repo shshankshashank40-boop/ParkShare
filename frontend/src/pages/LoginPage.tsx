@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { Lock, Mail, ArrowRight, ChevronDown, Shield } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.tsx';
+import { AuthParkingBackground } from '../components/common/AuthParkingBackground.tsx';
 
 export const LoginPage: React.FC = () => {
   const [email, setEmail] = useState('');
@@ -44,27 +45,27 @@ export const LoginPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#F9FAFB] flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8">
+    <AuthParkingBackground>
       <div className="sm:mx-auto sm:w-full sm:max-w-md text-center space-y-2">
         <Link to="/" className="inline-flex items-center space-x-2">
-          <div className="w-10 h-10 rounded-xl bg-emerald-600 flex items-center justify-center text-white font-extrabold text-xl shadow-md">
+          <div className="w-10 h-10 rounded-xl bg-emerald-500 flex items-center justify-center text-white font-extrabold text-xl shadow-lg shadow-emerald-500/30">
             P
           </div>
-          <span className="text-2xl font-extrabold text-charcoal-900 tracking-tight">
-            Park<span className="text-emerald-600">Share</span>
+          <span className="text-2xl font-extrabold text-white tracking-tight">
+            Park<span className="text-emerald-400">Share</span>
           </span>
         </Link>
-        <h2 className="text-xl font-extrabold text-charcoal-900">Sign in to your account</h2>
-        <p className="text-xs text-gray-500">
+        <h2 className="text-xl font-extrabold text-white">Sign in to your account</h2>
+        <p className="text-xs text-emerald-100/80">
           Or{' '}
-          <Link to="/register" className="font-bold text-emerald-600 hover:text-emerald-700">
+          <Link to="/register" className="font-bold text-emerald-400 hover:text-emerald-300">
             create a new account in seconds
           </Link>
         </p>
       </div>
 
       <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
-        <div className="bg-white py-8 px-6 sm:px-10 shadow-xl shadow-gray-200/50 rounded-3xl border border-gray-100 space-y-6">
+        <div className="bg-white/95 backdrop-blur-xl py-8 px-6 sm:px-10 shadow-2xl shadow-black/40 rounded-3xl border border-white/20 space-y-6">
           {error && <div className="p-3 bg-red-50 text-red-700 rounded-xl text-xs font-semibold">{error}</div>}
 
           <form onSubmit={handleLogin} className="space-y-4">
@@ -178,6 +179,6 @@ export const LoginPage: React.FC = () => {
           )}
         </div>
       </div>
-    </div>
+    </AuthParkingBackground>
   );
 };
